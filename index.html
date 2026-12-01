@@ -39,4 +39,1392 @@
 
     /* Top Header */
     .topbar {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-9
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: var(--white);
+      padding: 16px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .swoosh-badge {
+      background: var(--orange-600);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .brand-title h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-subtitle {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .year-selector {
+      display: inline-flex;
+      background: rgba(255,255,255,0.1);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .year-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .year-btn:hover { color: var(--white); }
+    .year-btn.active {
+      background: var(--orange-600);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(224,90,43,0.4);
+    }
+    .export-btn {
+      background: rgba(255,255,255,0.14);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .export-btn:hover { background: rgba(255,255,255,0.24); }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 0 28px;
+    }
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--navy-900); }
+    .tab-btn.active {
+      color: var(--navy-950);
+      border-bottom-color: var(--orange-600);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 22px auto 48px;
+      padding: 0 28px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-header {
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .section-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+    .section-header p {
+      font-size: 13px;
+      color: var(--slate-500);
+    }
+
+    /* Grids */
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 16px; }
+    .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-bottom: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+    .grid-overview-charts { display: grid; grid-template-columns: 1fr 1.25fr 1.15fr 1.1fr; gap: 16px; margin-bottom: 22px; }
+    .grid-profit-charts { display: grid; grid-template-columns: 1fr 1.45fr 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+
+    @media (max-width: 1200px) {
+      .grid-6 { grid-template-columns: repeat(3, 1fr); }
+      .grid-7 { grid-template-columns: repeat(4, 1fr); }
+      .grid-overview-charts, .grid-profit-charts { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .grid-6, .grid-7, .grid-4, .grid-3, .grid-2, .grid-overview-charts, .grid-profit-charts {
+        grid-template-columns: 1fr;
+      }
+      .container, .topbar, .nav-bar { padding-left: 16px; padding-right: 16px; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-accent::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 16px;
+      width: 32px; height: 3.5px;
+      background: var(--orange-600);
+      border-radius: 0 0 3px 3px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy-950);
+      line-height: 1.15;
+      margin-bottom: 5px;
+    }
+    .delta {
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .delta.up { color: var(--green-600); }
+    .delta.down { color: var(--red-600); }
+    .delta.neutral { color: var(--slate-500); }
+    .sparkline-wrap {
+      margin-top: 10px;
+      height: 36px;
+      width: 100%;
+    }
+
+    /* Mini Callout Cards */
+    .mini-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-left: 3.5px solid var(--navy-900);
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+    .mini-card.highlight {
+      background: var(--orange-100);
+      border-color: #f4c2b0;
+      border-left-color: var(--orange-600);
+    }
+    .mini-card .mini-val {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy-950);
+      margin-bottom: 4px;
+    }
+    .mini-card.highlight .mini-val { color: var(--orange-600); }
+    .mini-card .mini-lbl {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    /* Chart Card */
+    .chart-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+      padding-top: 4px;
+    }
+    .chart-box {
+      position: relative;
+      height: 230px;
+      width: 100%;
+      flex-grow: 1;
+    }
+
+    /* DuPont Interactive Tree */
+    .dupont-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dupont-pills { display: flex; gap: 6px; }
+    .dupont-pill {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+    .dupont-pill.active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+    .dupont-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-grow: 1;
+    }
+    .dupont-node {
+      flex: 1;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .dupont-node.result {
+      background: var(--orange-100);
+      border: 1.5px solid var(--orange-600);
+    }
+    .dupont-node .dn-title { font-size: 10px; font-weight: 700; color: var(--slate-500); text-transform: uppercase; margin-bottom: 6px; }
+    .dupont-node .dn-val { font-size: 18px; font-weight: 800; color: var(--navy-950); margin-bottom: 4px; }
+    .dupont-node.result .dn-val { color: var(--orange-600); }
+    .dupont-node .dn-chg { font-size: 11px; font-weight: 700; color: var(--red-600); margin-bottom: 8px; }
+    .dupont-node .dn-hist { font-size: 10.5px; color: var(--slate-500); line-height: 1.35; }
+    .dupont-op { font-size: 18px; font-weight: 800; color: var(--slate-500); }
+
+    /* Tables */
+    .table-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .table-toolbar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fafbfd;
+    }
+    .table-toolbar h3 { font-size: 14.5px; font-weight: 700; color: var(--navy-900); }
+    .search-input, .filter-select {
+      padding: 7px 12px;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--navy-950);
+      background: var(--white);
+    }
+    .table-responsive { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: var(--navy-900);
+      color: var(--white);
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 14px;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--slate-100);
+      color: var(--slate-700);
+    }
+    tbody tr:nth-child(even) { background: #f9fbfd; }
+    tbody tr:hover { background: #f0f5fa; }
+    .metric-name { font-weight: 700; color: var(--navy-950); }
+    .badge-up { color: var(--green-600); font-weight: 700; }
+    .badge-down { color: var(--red-600); font-weight: 700; }
+
+    /* Methodology Box */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    @media (max-width: 900px) { .notes-grid { grid-template-columns: 1fr; } }
+    .note-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--slate-100);
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .note-item:last-child { border-bottom: none; }
+    .note-key { min-width: 120px; font-weight: 700; color: var(--navy-900); }
+    .note-val { color: var(--slate-700); }
+
+    .footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 28px 32px;
+      font-size: 12px;
+      color: var(--slate-500);
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">
+        <span class="swoosh-badge">NYSE: NKE</span>
+        <div>
+          <h1>NIKE, Inc. Financial Dashboard</h1>
+          <div class="brand-subtitle">Form 10-K Performance, Working Capital, DuPont ROE &amp; Market Valuation (FY2024–FY2026)</div>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <div class="year-selector" role="group" aria-label="Fiscal Year Focus">
+          <button class="year-btn active" data-year="ALL">All Years</button>
+          <button class="year-btn" data-year="FY2024">FY2024</button>
+          <button class="year-btn" data-year="FY2025">FY2025</button>
+          <button class="year-btn" data-year="FY2026">FY2026</button>
+        </div>
+        <button class="export-btn" id="exportCsvBtn">Export Active CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <button class="tab-btn active" data-tab="overview">1. Overview &amp; Primary KPIs</button>
+      <button class="tab-btn" data-tab="liquidity">2. Liquidity &amp; Activity Ratios</button>
+      <button class="tab-btn" data-tab="profitability">3. Profitability, DuPont &amp; Solvency</button>
+      <button class="tab-btn" data-tab="market">4. Market Value &amp; Data Sources</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="section-header">
+        <div>
+          <h2>Key Highlights | Primary Financial KPIs</h2>
+          <p>Fiscal years ended 31 May (USD millions unless stated)</p>
+        </div>
+      </div>
+
+      <!-- 6 Primary KPI Cards -->
+      <div class="grid-6" id="overview-kpis"></div>
+
+      <!-- 7 Secondary Callout Cards -->
+      <div class="grid-7">
+        <div class="mini-card">
+          <div class="mini-val">−9.7%</div>
+          <div class="mini-lbl">Revenue, FY2026 vs FY2024</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-val">11.1% → 6.7%</div>
+          <div class="mini-lbl">Profit margin, FY24 → FY26</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-val">$7.4bn → $2.9bn</div>
+          <div class="mini-lbl">Operating cash flow</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-val">2.40x → 1.96x</div>
+          <div class="mini-lbl">Current ratio, FY24 → FY26</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-val">11.9x</div>
+          <div class="mini-lbl">Interest cover (TIE), FY2026</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-val">−51%</div>
+          <div class="mini-lbl">Share price, May 24 → May 26</div>
+        </div>
+        <div class="mini-card highlight">
+          <div class="mini-val">$986m</div>
+          <div class="mini-lbl">FY26 tariff recovery in COGS</div>
+        </div>
+      </div>
+
+      <!-- 4 Overview Charts -->
+      <div class="grid-overview-charts">
+        <div class="chart-card card-accent">
+          <div class="chart-title">Revenue ($m)</div>
+          <div class="chart-box"><canvas id="chartRevenue"></canvas></div>
+        </div>
+        <div class="chart-card card-accent">
+          <div class="chart-title">EBIT, net income ($m) and net margin</div>
+          <div class="chart-box"><canvas id="chartEbitNet"></canvas></div>
+        </div>
+        <div class="chart-card card-accent">
+          <div class="chart-title">Cash flow and payouts ($bn)</div>
+          <div class="chart-box"><canvas id="chartCashPayouts"></canvas></div>
+        </div>
+        <div class="chart-card card-accent">
+          <div class="chart-title">Where each $1 of FY2026 sales goes</div>
+          <div class="chart-box"><canvas id="chartSalesDonut"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Primary KPI Table -->
+      <div class="table-card">
+        <div class="table-toolbar">
+          <h3>Primary KPI Summary ($m)</h3>
+          <input type="text" class="search-input" placeholder="Filter KPIs..." data-table="tableOverview" />
+        </div>
+        <div class="table-responsive">
+          <table id="tableOverview">
+            <thead>
+              <tr>
+                <th>Primary KPI ($m)</th>
+                <th class="num">FY2024</th>
+                <th class="num">FY2025</th>
+                <th class="num">FY2026</th>
+                <th class="num">FY26 vs FY25</th>
+                <th>What it shows</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LIQUIDITY & ACTIVITY ==================== -->
+    <section id="tab-liquidity" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Liquidity and Activity Ratios</h2>
+          <p>Can Nike pay its short-term bills, and how efficiently does it run its working capital? | FY2024–FY2026</p>
+        </div>
+      </div>
+
+      <!-- 4 Top Cards -->
+      <div class="grid-4" id="liquidity-kpis"></div>
+
+      <!-- 3 Charts -->
+      <div class="grid-3">
+        <div class="chart-card card-accent">
+          <div class="chart-title">Liquidity ratios (times)</div>
+          <div class="chart-box"><canvas id="chartLiquidity"></canvas></div>
+        </div>
+        <div class="chart-card card-accent">
+          <div class="chart-title">Working-capital days</div>
+          <div class="chart-box"><canvas id="chartWcDays"></canvas></div>
+        </div>
+        <div class="chart-card card-accent">
+          <div class="chart-title">Turnover ratios (times)</div>
+          <div class="chart-box"><canvas id="chartTurnover"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Liquidity & Activity Table -->
+      <div class="table-card">
+        <div class="table-toolbar">
+          <h3>Liquidity &amp; Working-Capital Activity Ratios</h3>
+          <div style="display:flex; gap:8px;">
+            <select class="filter-select" id="liqCategoryFilter">
+              <option value="ALL">All Categories</option>
+              <option value="Liquidity">Liquidity (#1–#3)</option>
+              <option value="Activity">Activity &amp; Turnover (#9–#16)</option>
+            </select>
+            <input type="text" class="search-input" placeholder="Search ratio..." data-table="tableLiquidity" />
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table id="tableLiquidity">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ratio</th>
+                <th class="num">FY2024</th>
+                <th class="num">FY2025</th>
+                <th class="num">FY2026</th>
+                <th class="num">FY26 vs FY24</th>
+                <th>What it shows</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PROFITABILITY, DUPONT & SOLVENCY ==================== -->
+    <section id="tab-profitability" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Profitability, DuPont and Solvency Ratios</h2>
+          <p>Returns, what drives ROE, financing mix and interest cover | FY2024–FY2026</p>
+        </div>
+      </div>
+
+      <div class="grid-profit-charts">
+        <!-- Profitability Chart -->
+        <div class="chart-card card-accent">
+          <div class="chart-title">Profitability (%)</div>
+          <div class="chart-box"><canvas id="chartProfitability"></canvas></div>
+        </div>
+
+        <!-- Interactive DuPont Tree -->
+        <div class="chart-card card-accent">
+          <div class="dupont-header">
+            <div class="chart-title" style="margin-bottom:0;">DuPont tree: ROE (<span id="dupontYearLabel">FY2026</span>)</div>
+            <div class="dupont-pills">
+              <button class="dupont-pill" data-dyear="FY2024">FY24</button>
+              <button class="dupont-pill" data-dyear="FY2025">FY25</button>
+              <button class="dupont-pill active" data-dyear="FY2026">FY26</button>
+            </div>
+          </div>
+          <div class="dupont-flow" id="dupontFlow"></div>
+          <div style="text-align:center; font-size:11px; color:var(--slate-500); margin-top:10px;">
+            ROE = profit margin &times; asset turnover &times; equity multiplier
+          </div>
+        </div>
+
+        <!-- Financing Mix -->
+        <div class="chart-card card-accent">
+          <div class="chart-title">Financing mix (% of assets)</div>
+          <div class="chart-box"><canvas id="chartFinancing"></canvas></div>
+        </div>
+
+        <!-- Interest Cover -->
+        <div class="chart-card card-accent">
+          <div class="chart-title">Interest cover (times)</div>
+          <div class="chart-box"><canvas id="chartInterest"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card">
+        <div class="table-toolbar">
+          <h3>Profitability, DuPont Decomposition &amp; Solvency Ratios</h3>
+          <input type="text" class="search-input" placeholder="Filter ratios..." data-table="tableProfitability" />
+        </div>
+        <div class="table-responsive">
+          <table id="tableProfitability">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ratio</th>
+                <th class="num">FY2024</th>
+                <th class="num">FY2025</th>
+                <th class="num">FY2026</th>
+                <th class="num">FY26 vs FY24</th>
+                <th>What it shows</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MARKET VALUE & DATA SOURCES ==================== -->
+    <section id="tab-market" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Market Value Ratios and Data Sources</h2>
+          <p>What investors pay for Nike's earnings, sales and book value | FY2024–FY2026</p>
+        </div>
+      </div>
+
+      <!-- 4 Market Charts -->
+      <div class="grid-4">
+        <div class="chart-card card-accent">
+          <div class="chart-title">Share price at 31 May ($)</div>
+          <div class="chart-box"><canvas id="chartSharePrice"></canvas></div>
+        </div>
+        <div class="chart-card card-accent">
+          <div class="chart-title">Price vs fundamentals per share (FY2024 = 100)</div>
+          <div class="chart-box"><canvas id="chartIndexed"></canvas></div>
+        </div>
+        <div class="chart-card card-accent">
+          <div class="chart-title">Price-sales, market-to-book (x)</div>
+          <div class="chart-box"><canvas id="chartMultiples"></canvas></div>
+        </div>
+        <div class="chart-card card-accent">
+          <div class="chart-title">Price-earnings ratio (times)</div>
+          <div class="chart-box"><canvas id="chartPE"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Market Value Ratios Table -->
+      <div class="table-card">
+        <div class="table-toolbar">
+          <h3>Market Valuation Multiples (#20–#22)</h3>
+        </div>
+        <div class="table-responsive">
+          <table id="tableMarket">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ratio</th>
+                <th class="num">FY2024</th>
+                <th class="num">FY2025</th>
+                <th class="num">FY2026</th>
+                <th class="num">FY26 vs FY24</th>
+                <th>What it shows</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Market Inputs & Sources Grid -->
+      <div class="notes-grid">
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Market Inputs &amp; Per-Share Data</h3>
+          </div>
+          <div class="table-responsive">
+            <table id="tableInputs">
+              <thead>
+                <tr>
+                  <th>Market inputs</th>
+                  <th class="num">FY2024</th>
+                  <th class="num">FY2025</th>
+                  <th class="num">FY2026</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px; font-weight:700; color:var(--navy-900); margin-bottom:10px;">Sources and Methodology Notes</h3>
+          <div class="note-item">
+            <div class="note-key">Company</div>
+            <div class="note-val">NIKE, Inc. (NYSE: NKE); fiscal year ends 31 May</div>
+          </div>
+          <div class="note-item">
+            <div class="note-key">Financials</div>
+            <div class="note-val">Form 10-K: FY2024, FY2025, FY2026 (income statement, balance sheet, cash flow)</div>
+          </div>
+          <div class="note-item">
+            <div class="note-key">Share prices</div>
+            <div class="note-val">Digrin: last trading day of May (31 May 24, 30 May 25, 29 May 26)</div>
+          </div>
+          <div class="note-item">
+            <div class="note-key">Method</div>
+            <div class="note-val">Course lecture ratios (Ch. 3): year-end balances, 365-day year, total debt = all liabilities</div>
+          </div>
+          <div class="note-item">
+            <div class="note-key">Interest, D&amp;A</div>
+            <div class="note-val">Cash interest paid and depreciation &amp; amortization (cash flow statement)</div>
+          </div>
+          <div class="note-item">
+            <div class="note-key">FY26 notes</div>
+            <div class="note-val">$986m tariff recovery in COGS; $684m tariff refund receivable in accounts receivable (10-K)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div>Source: NIKE, Inc. Form 10-K FY2024, FY2025, FY2026 (fiscal years ended 31 May); share prices: Digrin (NYSE: NKE). USD millions unless stated.</div>
+    <div>Group X Financial Dashboard &bull; Interactive Web Edition</div>
+  </footer>
+
+  <script>
+    // ===================== DATA STORE =====================
+    const DATA = {
+      overviewKpis: [
+        {
+          id: "rev", label: "REVENUE",
+          values: { FY2024: "$51.4bn", FY2025: "$46.3bn", FY2026: "$46.4bn", ALL: "$46.4bn" },
+          deltas: { FY2024: "Base year", FY2025: "▼ 9.8% vs FY2024", FY2026: "▲ 0.2% vs FY2025", ALL: "▲ 0.2% vs FY2025" },
+          dirs:   { FY2024: "neutral", FY2025: "down", FY2026: "up", ALL: "up" },
+          series: [51362, 46309, 46398], trend: "up"
+        },
+        {
+          id: "ebit", label: "EBIT",
+          values: { FY2024: "$6.54bn", FY2025: "$3.78bn", FY2026: "$3.85bn", ALL: "$3.85bn" },
+          deltas: { FY2024: "Base year", FY2025: "▼ 42.2% vs FY2024", FY2026: "▲ 1.9% vs FY2025", ALL: "▲ 1.9% vs FY2025" },
+          dirs:   { FY2024: "neutral", FY2025: "down", FY2026: "up", ALL: "up" },
+          series: [6539, 3778, 3850], trend: "up"
+        },
+        {
+          id: "ni", label: "NET INCOME",
+          values: { FY2024: "$5.70bn", FY2025: "$3.22bn", FY2026: "$3.11bn", ALL: "$3.11bn" },
+          deltas: { FY2024: "Base year", FY2025: "▼ 43.5% vs FY2024", FY2026: "▼ 3.4% vs FY2025", ALL: "▼ 3.4% vs FY2025" },
+          dirs:   { FY2024: "neutral", FY2025: "down", FY2026: "down", ALL: "down" },
+          series: [5700, 3219, 3108], trend: "down"
+        },
+        {
+          id: "eps", label: "DILUTED EPS",
+          values: { FY2024: "$3.73", FY2025: "$2.16", FY2026: "$2.10", ALL: "$2.10" },
+          deltas: { FY2024: "Base year", FY2025: "▼ 42.1% vs FY2024", FY2026: "▼ 2.8% vs FY2025", ALL: "▼ 2.8% vs FY2025" },
+          dirs:   { FY2024: "neutral", FY2025: "down", FY2026: "down", ALL: "down" },
+          series: [3.73, 2.16, 2.10], trend: "down"
+        },
+        {
+          id: "ocf", label: "OPERATING CASH FLOW",
+          values: { FY2024: "$7.43bn", FY2025: "$3.70bn", FY2026: "$2.87bn", ALL: "$2.87bn" },
+          deltas: { FY2024: "Base year", FY2025: "▼ 50.2% vs FY2024", FY2026: "▼ 22.4% vs FY2025", ALL: "▼ 22.4% vs FY2025" },
+          dirs:   { FY2024: "neutral", FY2025: "down", FY2026: "down", ALL: "down" },
+          series: [7429, 3698, 2868], trend: "down"
+        },
+        {
+          id: "div", label: "DIVIDENDS PAID",
+          values: { FY2024: "$2.17bn", FY2025: "$2.30bn", FY2026: "$2.41bn", ALL: "$2.41bn" },
+          deltas: { FY2024: "Base year", FY2025: "▲ 6.0% vs FY2024", FY2026: "▲ 4.7% vs FY2025", ALL: "▲ 4.7% vs FY2025" },
+          dirs:   { FY2024: "neutral", FY2025: "up", FY2026: "up", ALL: "up" },
+          series: [2169, 2300, 2407], trend: "up"
+        }
+      ],
+      overviewTable: [
+        { kpi: "Revenue", fy24: "51,362", fy25: "46,309", fy26: "46,398", chg: "▲ 0.2%", dir: "up", desc: "Total sales" },
+        { kpi: "Revenue growth (y/y)", fy24: "—", fy25: "-9.8%", fy26: "+0.2%", chg: "—", dir: "neutral", desc: "Change in sales vs prior year" },
+        { kpi: "EBIT", fy24: "6,539", fy25: "3,778", fy26: "3,850", chg: "▲ 1.9%", dir: "up", desc: "Operating profit before interest and tax" },
+        { kpi: "Net income", fy24: "5,700", fy25: "3,219", fy26: "3,108", chg: "▼ 3.4%", dir: "down", desc: "Profit after tax" },
+        { kpi: "Diluted EPS ($)", fy24: "3.73", fy25: "2.16", fy26: "2.10", chg: "▼ 2.8%", dir: "down", desc: "Profit per share (as reported)" },
+        { kpi: "Operating cash flow", fy24: "7,429", fy25: "3,698", fy26: "2,868", chg: "▼ 22.4%", dir: "down", desc: "Cash generated by operations" },
+        { kpi: "Dividends paid", fy24: "2,169", fy25: "2,300", fy26: "2,407", chg: "▲ 4.7%", dir: "up", desc: "Cash paid to shareholders as dividends" }
+      ],
+      liquidityKpis: [
+        { label: "CURRENT RATIO", values: { FY2024: "2.40x", FY2025: "2.21x", FY2026: "1.96x", ALL: "1.96x" }, delta: "▼ 18.2% vs FY24", dir: "down" },
+        { label: "CASH RATIO", values: { FY2024: "0.93x", FY2025: "0.71x", FY2026: "0.60x", ALL: "0.60x" }, delta: "▼ 35.2% vs FY24", dir: "down" },
+        { label: "DAYS' SALES IN INVENTORY", values: { FY2024: "96.4", FY2025: "103.1", FY2026: "103.4", ALL: "103.4" }, delta: "▲ 7.2% vs FY24", dir: "down" },
+        { label: "DAYS' SALES IN RECEIVABLES", values: { FY2024: "31.5", FY2025: "37.2", FY2026: "46.7", ALL: "46.7" }, delta: "▲ 48.3% vs FY24", dir: "down" }
+      ],
+      liquidityTable: [
+        { num: 1, cat: "Liquidity", ratio: "Current ratio", fy24: "2.40x", fy25: "2.21x", fy26: "1.96x", chg: "▼ 18.2%", dir: "down", desc: "Can pay bills due within a year?" },
+        { num: 2, cat: "Liquidity", ratio: "Quick (acid-test) ratio", fy24: "1.69x", fy25: "1.50x", fy26: "1.36x", chg: "▼ 19.2%", dir: "down", desc: "Same test, excluding inventory" },
+        { num: 3, cat: "Liquidity", ratio: "Cash ratio", fy24: "0.93x", fy25: "0.71x", fy26: "0.60x", chg: "▼ 35.2%", dir: "down", desc: "Cash only vs. current liabilities" },
+        { num: 9, cat: "Activity", ratio: "Inventory turnover", fy24: "3.79x", fy25: "3.54x", fy26: "3.53x", chg: "▼ 6.8%", dir: "down", desc: "Times a year stock is sold" },
+        { num: 10, cat: "Activity", ratio: "Days' sales in inventory", fy24: "96.4", fy25: "103.1", fy26: "103.4", chg: "▲ 7.2%", dir: "down", desc: "Days stock is held" },
+        { num: 11, cat: "Activity", ratio: "Receivables turnover", fy24: "11.60x", fy25: "9.82x", fy26: "7.82x", chg: "▼ 32.6%", dir: "down", desc: "Times a year customers pay" },
+        { num: 12, cat: "Activity", ratio: "Days' sales in receivables", fy24: "31.5", fy25: "37.2", fy26: "46.7", chg: "▲ 48.3%", dir: "down", desc: "Days to collect (FY26: 41.3 excl. $684m tariff refund)" },
+        { num: 13, cat: "Activity", ratio: "Payables turnover", fy24: "9.99x", fy25: "7.62x", fy26: "7.36x", chg: "▼ 26.3%", dir: "down", desc: "Times a year suppliers are paid" },
+        { num: 14, cat: "Activity", ratio: "Days' costs in payables", fy24: "36.5", fy25: "47.9", fy26: "49.6", chg: "▲ 35.7%", dir: "up", desc: "Days taken to pay suppliers" },
+        { num: 15, cat: "Activity", ratio: "Total asset turnover", fy24: "1.35x", fy25: "1.27x", fy26: "1.21x", chg: "▼ 10.4%", dir: "down", desc: "Sales per $1 of assets" },
+        { num: 16, cat: "Activity", ratio: "Capital intensity", fy24: "0.74x", fy25: "0.79x", fy26: "0.83x", chg: "▲ 11.6%", dir: "down", desc: "Assets needed per $1 of sales" }
+      ],
+      dupont: {
+        FY2024: { pm: "11.10%", pmChg: "Base year", at: "1.35x", atChg: "Base year", em: "2.64x", emChg: "Base year", roe: "39.50%", roeChg: "Base year" },
+        FY2025: { pm: "6.95%", pmChg: "▼ 4.15pp vs FY24", at: "1.27x", atChg: "▼ 5.9% vs FY24", em: "2.77x", emChg: "▲ 4.9% vs FY24", roe: "24.36%", roeChg: "▼ 15.14pp vs FY24" },
+        FY2026: { pm: "6.70%", pmChg: "▼ 4.4pp vs FY24", at: "1.21x", atChg: "▼ 10.4% vs FY24", em: "2.58x", emChg: "▼ 2.2% vs FY24", roe: "20.91%", roeChg: "▼ 18.6pp vs FY24" }
+      },
+      profitabilityTable: [
+        { num: 17, ratio: "Profit margin", fy24: "11.10%", fy25: "6.95%", fy26: "6.70%", chg: "▼ 4.4pp", dir: "down", desc: "Net profit per $1 of sales" },
+        { num: 18, ratio: "Return on assets (ROA)", fy24: "14.96%", fy25: "8.80%", fy26: "8.09%", chg: "▼ 6.9pp", dir: "down", desc: "Net profit per $1 of assets" },
+        { num: 19, ratio: "Return on equity (ROE)", fy24: "39.50%", fy25: "24.36%", fy26: "20.91%", chg: "▼ 18.6pp", dir: "down", desc: "Net profit per $1 of owners' equity" },
+        { num: "—", ratio: "DuPont ROE", fy24: "39.50%", fy25: "24.36%", fy26: "20.91%", chg: "▼ 18.6pp", dir: "down", desc: "Margin × asset turnover × equity multiplier = ROE" },
+        { num: 4, ratio: "Total debt ratio", fy24: "0.62x", fy25: "0.64x", fy26: "0.61x", chg: "▼ 1.3%", dir: "up", desc: "Share of assets financed by all liabilities" },
+        { num: 5, ratio: "Debt-equity ratio", fy24: "1.64x", fy25: "1.77x", fy26: "1.58x", chg: "▼ 3.5%", dir: "up", desc: "All liabilities per $1 of equity" },
+        { num: 6, ratio: "Equity multiplier", fy24: "2.64x", fy25: "2.77x", fy26: "2.58x", chg: "▼ 2.2%", dir: "up", desc: "Assets per $1 of equity" },
+        { num: 7, ratio: "Times interest earned", fy24: "17.16x", fy25: "9.71x", fy26: "11.92x", chg: "▼ 30.6%", dir: "down", desc: "EBIT covers interest this many times" },
+        { num: 8, ratio: "Cash coverage ratio", fy24: "19.25x", fy25: "11.70x", fy26: "14.23x", chg: "▼ 26.1%", dir: "down", desc: "(EBIT + depreciation & amortization) covers interest" }
+      ],
+      marketTable: [
+        { num: 20, ratio: "Price-earnings (PE)", fy24: "25.06x", fy25: "27.78x", fy26: "22.06x", chg: "▼ 12.0%", dir: "down", desc: "Price paid per $1 of earnings" },
+        { num: 21, ratio: "Price-sales", fy24: "2.78x", fy25: "1.93x", fy26: "1.48x", chg: "▼ 46.9%", dir: "down", desc: "Price relative to sales per share" },
+        { num: 22, ratio: "Market-to-book", fy24: "9.90x", fy25: "6.77x", fy26: "4.61x", chg: "▼ 53.4%", dir: "down", desc: "Price relative to book value per share" }
+      ],
+      marketInputs: [
+        { label: "Share price ($)", fy24: "95.05", fy25: "60.59", fy26: "46.23" },
+        { label: "Shares outstanding (m)", fy24: "1,503", fy25: "1,476", fy26: "1,483" },
+        { label: "EPS = net income / shares ($)", fy24: "3.79", fy25: "2.18", fy26: "2.10" },
+        { label: "Book value per share ($)", fy24: "9.60", fy25: "8.95", fy26: "10.02" },
+        { label: "Sales per share ($)", fy24: "34.17", fy25: "31.37", fy26: "31.29" }
+      ]
+    };
+
+    let selectedYear = "ALL";
+    let dupontYear = "FY2026";
+    const chartInstances = {};
+
+    // ===================== RENDER KPI CARDS =====================
+    function buildSparklineSVG(values, trend, highlightIdx) {
+      const w = 180, h = 34, pad = 6;
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const range = max - min || 1;
+      const coords = values.map((v, i) => {
+        const x = pad + (i * (w - pad * 2)) / (values.length - 1);
+        const y = h - pad - ((v - min) / range) * (h - pad * 2);
+        return [x, y];
+      });
+      const color = trend === "up" ? "#1b8a5a" : "#c93b3b";
+      const fill = trend === "up" ? "rgba(27, 138, 90, 0.14)" : "rgba(201, 59, 59, 0.14)";
+      const pts = coords.map(c => c.join(",")).join(" ");
+      const areaPts = `${coords[0][0]},${h} ${pts} ${coords[coords.length - 1][0]},${h}`;
+      const circles = coords.map((c, i) => {
+        const r = (highlightIdx === i || (highlightIdx === -1 && i === 2)) ? 4.2 : 2.8;
+        return `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="${color}" />`;
+      }).join("");
+      return `
+        <svg viewBox="0 0 ${w} ${h}" width="100%" height="34" preserveAspectRatio="none">
+          <polygon points="${areaPts}" fill="${fill}" />
+          <polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+          ${circles}
+        </svg>
+      `;
+    }
+
+    function renderOverviewKpis() {
+      const container = document.getElementById("overview-kpis");
+      const idxMap = { FY2024: 0, FY2025: 1, FY2026: 2, ALL: -1 };
+      container.innerHTML = DATA.overviewKpis.map(item => `
+        <div class="card card-accent">
+          <div class="kpi-label">${item.label}</div>
+          <div class="kpi-value">${item.values[selectedYear]}</div>
+          <div class="delta ${item.dirs[selectedYear]}">${item.deltas[selectedYear]}</div>
+          <div class="sparkline-wrap">${buildSparklineSVG(item.series, item.trend, idxMap[selectedYear])}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderLiquidityKpis() {
+      const container = document.getElementById("liquidity-kpis");
+      container.innerHTML = DATA.liquidityKpis.map(item => `
+        <div class="card card-accent">
+          <div class="kpi-label">${item.label}</div>
+          <div class="kpi-value">${item.values[selectedYear]}</div>
+          <div class="delta ${item.dir}">${selectedYear === "ALL" || selectedYear === "FY2026" ? item.delta : "Selected: " + selectedYear}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderDupont() {
+      document.getElementById("dupontYearLabel").textContent = dupontYear;
+      const d = DATA.dupont[dupontYear];
+      document.getElementById("dupontFlow").innerHTML = `
+        <div class="dupont-node">
+          <div class="dn-title">Profit Margin</div>
+          <div class="dn-val">${d.pm}</div>
+          <div class="dn-chg">${d.pmChg}</div>
+          <div class="dn-hist">FY24: 11.10%<br>FY25: 6.95%</div>
+        </div>
+        <div class="dupont-op">&times;</div>
+        <div class="dupont-node">
+          <div class="dn-title">Asset Turnover</div>
+          <div class="dn-val">${d.at}</div>
+          <div class="dn-chg">${d.atChg}</div>
+          <div class="dn-hist">FY24: 1.35x<br>FY25: 1.27x</div>
+        </div>
+        <div class="dupont-op">&times;</div>
+        <div class="dupont-node">
+          <div class="dn-title">Equity Multiplier</div>
+          <div class="dn-val">${d.em}</div>
+          <div class="dn-chg">${d.emChg}</div>
+          <div class="dn-hist">FY24: 2.64x<br>FY25: 2.77x</div>
+        </div>
+        <div class="dupont-op">=</div>
+        <div class="dupont-node result">
+          <div class="dn-title">ROE</div>
+          <div class="dn-val">${d.roe}</div>
+          <div class="dn-chg">${d.roeChg}</div>
+          <div class="dn-hist">FY24: 39.50%<br>FY25: 24.36%</div>
+        </div>
+      `;
+    }
+
+    // ===================== RENDER TABLES =====================
+    function populateTables() {
+      // Overview Table
+      document.querySelector("#tableOverview tbody").innerHTML = DATA.overviewTable.map(r => `
+        <tr>
+          <td class="metric-name">${r.kpi}</td>
+          <td class="num">${r.fy24}</td>
+          <td class="num">${r.fy25}</td>
+          <td class="num">${r.fy26}</td>
+          <td class="num ${r.dir === 'up' ? 'badge-up' : r.dir === 'down' ? 'badge-down' : ''}">${r.chg}</td>
+          <td>${r.desc}</td>
+        </tr>
+      `).join("");
+
+      // Liquidity Table
+      const catFilter = document.getElementById("liqCategoryFilter").value;
+      const liqRows = DATA.liquidityTable.filter(r => catFilter === "ALL" || r.cat === catFilter);
+      document.querySelector("#tableLiquidity tbody").innerHTML = liqRows.map(r => `
+        <tr>
+          <td>${r.num}</td>
+          <td class="metric-name">${r.ratio}</td>
+          <td class="num">${r.fy24}</td>
+          <td class="num">${r.fy25}</td>
+          <td class="num">${r.fy26}</td>
+          <td class="num ${r.dir === 'up' ? 'badge-up' : 'badge-down'}">${r.chg}</td>
+          <td>${r.desc}</td>
+        </tr>
+      `).join("");
+
+      // Profitability Table
+      document.querySelector("#tableProfitability tbody").innerHTML = DATA.profitabilityTable.map(r => `
+        <tr>
+          <td>${r.num}</td>
+          <td class="metric-name">${r.ratio}</td>
+          <td class="num">${r.fy24}</td>
+          <td class="num">${r.fy25}</td>
+          <td class="num">${r.fy26}</td>
+          <td class="num ${r.dir === 'up' ? 'badge-up' : 'badge-down'}">${r.chg}</td>
+          <td>${r.desc}</td>
+        </tr>
+      `).join("");
+
+      // Market Ratios Table
+      document.querySelector("#tableMarket tbody").innerHTML = DATA.marketTable.map(r => `
+        <tr>
+          <td>${r.num}</td>
+          <td class="metric-name">${r.ratio}</td>
+          <td class="num">${r.fy24}</td>
+          <td class="num">${r.fy25}</td>
+          <td class="num">${r.fy26}</td>
+          <td class="num badge-down">${r.chg}</td>
+          <td>${r.desc}</td>
+        </tr>
+      `).join("");
+
+      // Market Inputs Table
+      document.querySelector("#tableInputs tbody").innerHTML = DATA.marketInputs.map(r => `
+        <tr>
+          <td class="metric-name">${r.label}</td>
+          <td class="num">${r.fy24}</td>
+          <td class="num">${r.fy25}</td>
+          <td class="num">${r.fy26}</td>
+        </tr>
+      `).join("");
+    }
+
+    // ===================== CHARTS =====================
+    const C_FY24 = "#9eb3c2";
+    const C_FY25 = "#457b9d";
+    const C_FY26 = "#0b162a";
+    const C_ORANGE = "#e05a2b";
+    const C_TEAL = "#1b8a5a";
+
+    function initCharts() {
+      Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      Chart.defaults.font.size = 11.5;
+      Chart.defaults.color = "#5c6b7f";
+
+      // 1. Revenue ($m)
+      chartInstances.rev = new Chart(document.getElementById("chartRevenue"), {
+        type: "bar",
+        data: {
+          labels: ["FY2024", "FY2025", "FY2026"],
+          datasets: [{
+            label: "Revenue ($m)",
+            data: [51362, 46309, 46398],
+            backgroundColor: [C_FY24, C_FY25, C_FY26],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 60000 } }
+        }
+      });
+
+      // 2. EBIT, Net Income & Net Margin
+      chartInstances.ebit = new Chart(document.getElementById("chartEbitNet"), {
+        type: "bar",
+        data: {
+          labels: ["FY2024", "FY2025", "FY2026"],
+          datasets: [
+            { label: "EBIT ($m)", data: [6539, 3778, 3850], backgroundColor: C_FY24, borderRadius: 4, yAxisID: "y" },
+            { label: "Net income ($m)", data: [5700, 3219, 3108], backgroundColor: C_FY26, borderRadius: 4, yAxisID: "y" },
+            { label: "Net margin %", data: [11.1, 7.0, 6.7], type: "line", borderColor: C_ORANGE, backgroundColor: C_ORANGE, borderWidth: 2.5, pointRadius: 4, yAxisID: "y1" }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: {
+            y: { beginAtZero: true, max: 12500 },
+            y1: { position: "right", beginAtZero: true, max: 15, grid: { drawOnChartArea: false }, ticks: { callback: v => v + "%" } }
+          }
+        }
+      });
+
+      // 3. Cash Flow & Payouts
+      chartInstances.cash = new Chart(document.getElementById("chartCashPayouts"), {
+        type: "bar",
+        data: {
+          labels: ["Op. cash flow", "Capex", "Dividends", "Buybacks"],
+          datasets: [
+            { label: "FY2024", data: [7.4, 0.8, 2.2, 4.2], backgroundColor: C_FY24, borderRadius: 3 },
+            { label: "FY2025", data: [3.7, 0.4, 2.3, 3.0], backgroundColor: C_FY25, borderRadius: 3 },
+            { label: "FY2026", data: [2.9, 0.7, 2.4, 0.1], backgroundColor: C_FY26, borderRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: { y: { beginAtZero: true, max: 8 } }
+        }
+      });
+
+      // 4. Sales Donut
+      chartInstances.donut = new Chart(document.getElementById("chartSalesDonut"), {
+        type: "doughnut",
+        data: {
+          labels: ["Cost of sales (57.1%)", "Selling & admin (34.7%)", "Net income (6.7%)", "Tax, interest, other (1.5%)"],
+          datasets: [{
+            data: [57.1, 34.7, 6.7, 1.5],
+            backgroundColor: [C_FY26, C_FY25, C_ORANGE, C_FY24],
+            borderWidth: 2,
+            borderColor: "#ffffff"
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          cutout: "62%",
+          plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 11 } } } }
+        }
+      });
+
+      // 5. Liquidity Ratios
+      chartInstances.liq = new Chart(document.getElementById("chartLiquidity"), {
+        type: "line",
+        data: {
+          labels: ["FY2024", "FY2025", "FY2026"],
+          datasets: [
+            { label: "Current ratio", data: [2.40, 2.21, 1.96], borderColor: C_FY26, backgroundColor: C_FY26, borderWidth: 2.5, pointRadius: 4 },
+            { label: "Quick (acid-test)", data: [1.69, 1.50, 1.36], borderColor: C_ORANGE, backgroundColor: C_ORANGE, borderWidth: 2.5, pointRadius: 4 },
+            { label: "Cash ratio", data: [0.93, 0.71, 0.60], borderColor: C_TEAL, backgroundColor: C_TEAL, borderWidth: 2.5, pointRadius: 4 },
+            { label: "1.0x threshold", data: [1.0, 1.0, 1.0], borderColor: "#94a3b8", borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: { y: { beginAtZero: true, max: 2.6 } }
+        }
+      });
+
+      // 6. Working Capital Days
+      chartInstances.wc = new Chart(document.getElementById("chartWcDays"), {
+        type: "bar",
+        data: {
+          labels: ["Inventory", "Receivables", "Payables"],
+          datasets: [
+            { label: "FY2024", data: [96.4, 31.5, 36.5], backgroundColor: C_FY24, borderRadius: 4 },
+            { label: "FY2025", data: [103.1, 37.2, 47.9], backgroundColor: C_FY25, borderRadius: 4 },
+            { label: "FY2026", data: [103.4, 46.7, 49.6], backgroundColor: C_FY26, borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: { y: { beginAtZero: true, max: 125 } }
+        }
+      });
+
+      // 7. Turnover Ratios
+      chartInstances.turn = new Chart(document.getElementById("chartTurnover"), {
+        type: "bar",
+        data: {
+          labels: ["Inventory", "Receivables", "Payables", "Total assets"],
+          datasets: [
+            { label: "FY2024", data: [3.79, 11.60, 9.99, 1.35], backgroundColor: C_FY24, borderRadius: 4 },
+            { label: "FY2025", data: [3.54, 9.82, 7.62, 1.27], backgroundColor: C_FY25, borderRadius: 4 },
+            { label: "FY2026", data: [3.53, 7.82, 7.36, 1.21], backgroundColor: C_FY26, borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: { y: { beginAtZero: true, max: 13 } }
+        }
+      });
+
+      // 8. Profitability (%)
+      chartInstances.prof = new Chart(document.getElementById("chartProfitability"), {
+        type: "bar",
+        data: {
+          labels: ["Profit margin", "ROA", "ROE"],
+          datasets: [
+            { label: "FY2024", data: [11.1, 15.0, 39.5], backgroundColor: C_FY24, borderRadius: 4 },
+            { label: "FY2025", data: [7.0, 8.8, 24.4], backgroundColor: C_FY25, borderRadius: 4 },
+            { label: "FY2026", data: [6.7, 8.1, 20.9], backgroundColor: C_FY26, borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: { y: { beginAtZero: true, max: 45, ticks: { callback: v => v + "%" } } }
+        }
+      });
+
+      // 9. Financing Mix
+      chartInstances.fin = new Chart(document.getElementById("chartFinancing"), {
+        type: "bar",
+        data: {
+          labels: ["FY2024", "FY2025", "FY2026"],
+          datasets: [
+            { label: "Liabilities (%)", data: [62.1, 63.9, 61.3], backgroundColor: C_FY25 },
+            { label: "Equity (%)", data: [37.9, 36.1, 38.7], backgroundColor: C_FY26 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, max: 100, ticks: { callback: v => v + "%" } }
+          }
+        }
+      });
+
+      // 10. Interest Cover
+      chartInstances.int = new Chart(document.getElementById("chartInterest"), {
+        type: "bar",
+        data: {
+          labels: ["TIE", "Cash cov."],
+          datasets: [
+            { label: "FY2024", data: [17.16, 19.25], backgroundColor: C_FY24, borderRadius: 4 },
+            { label: "FY2025", data: [9.71, 11.70], backgroundColor: C_FY25, borderRadius: 4 },
+            { label: "FY2026", data: [11.92, 14.23], backgroundColor: C_FY26, borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: { y: { beginAtZero: true, max: 22 } }
+        }
+      });
+
+      // 11. Share Price
+      chartInstances.price = new Chart(document.getElementById("chartSharePrice"), {
+        type: "bar",
+        data: {
+          labels: ["FY2024", "FY2025", "FY2026"],
+          datasets: [{
+            label: "Share price ($)",
+            data: [95.05, 60.59, 46.23],
+            backgroundColor: [C_FY24, C_FY25, C_FY26],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 110 } }
+        }
+      });
+
+      // 12. Indexed Fundamentals
+      chartInstances.idx = new Chart(document.getElementById("chartIndexed"), {
+        type: "line",
+        data: {
+          labels: ["FY2024", "FY2025", "FY2026"],
+          datasets: [
+            { label: "Share price", data: [100, 64, 49], borderColor: C_ORANGE, backgroundColor: C_ORANGE, borderWidth: 2.5, pointRadius: 4 },
+            { label: "EPS", data: [100, 58, 55], borderColor: C_FY26, backgroundColor: C_FY26, borderWidth: 2.5, pointRadius: 4 },
+            { label: "Book value / share", data: [100, 93, 104], borderColor: C_TEAL, backgroundColor: C_TEAL, borderWidth: 2.5, pointRadius: 4 },
+            { label: "Sales / share", data: [100, 92, 92], borderColor: "#7f8c9b", backgroundColor: "#7f8c9b", borderWidth: 2.5, pointRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: { y: { min: 40, max: 120 } }
+        }
+      });
+
+      // 13. Price-Sales & Market-to-Book
+      chartInstances.mult = new Chart(document.getElementById("chartMultiples"), {
+        type: "bar",
+        data: {
+          labels: ["Price-sales", "Market-to-book"],
+          datasets: [
+            { label: "FY2024", data: [2.78, 9.90], backgroundColor: C_FY24, borderRadius: 4 },
+            { label: "FY2025", data: [1.93, 6.77], backgroundColor: C_FY25, borderRadius: 4 },
+            { label: "FY2026", data: [1.48, 4.61], backgroundColor: C_FY26, borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 10 } } },
+          scales: { y: { beginAtZero: true, max: 11 } }
+        }
+      });
+
+      // 14. PE Ratio
+      chartInstances.pe = new Chart(document.getElementById("chartPE"), {
+        type: "bar",
+        data: {
+          labels: ["FY2024", "FY2025", "FY2026"],
+          datasets: [{
+            label: "P/E (x)",
+            data: [25.06, 27.78, 22.06],
+            backgroundColor: [C_FY24, C_FY25, C_FY26],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 32 } }
+        }
+      });
+    }
+
+    // ===================== INTERACTIVITY =====================
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Global Year Selector
+    document.querySelectorAll(".year-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".year-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedYear = btn.dataset.year;
+        renderOverviewKpis();
+        renderLiquidityKpis();
+        if (selectedYear !== "ALL") {
+          dupontYear = selectedYear;
+          document.querySelectorAll(".dupont-pill").forEach(p => {
+            p.classList.toggle("active", p.dataset.dyear === dupontYear);
+          });
+          renderDupont();
+        }
+      });
+    });
+
+    // DuPont Year Pills
+    document.querySelectorAll(".dupont-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".dupont-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        dupontYear = pill.dataset.dyear;
+        renderDupont();
+      });
+    });
+
+    // Search Filters
+    document.querySelectorAll(".search-input").forEach(input => {
+      input.addEventListener("input", () => {
+        const q = input.value.toLowerCase();
+        const rows = document.querySelectorAll(`#${input.dataset.table} tbody tr`);
+        rows.forEach(row => {
+          row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
+        });
+      });
+    });
+
+    // Category Filter
+    document.getElementById("liqCategoryFilter").addEventListener("change", populateTables);
+
+    // Export Active Tab Table to CSV
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const activePanel = document.querySelector(".tab-panel.active");
+      const table = activePanel.querySelector("table");
+      if (!table) return;
+      const rows = Array.from(table.querySelectorAll("tr")).filter(r => r.style.display !== "none");
+      const csv = rows.map(row =>
+        Array.from(row.querySelectorAll("th, td"))
+          .map(cell => `"${cell.textContent.trim().replace(/"/g, '""')}"`)
+          .join(",")
+      ).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `NIKE_Financial_Dashboard_${activePanel.id}.csv`;
+      link.click();
+    });
+
+    // Boot
+    renderOverviewKpis();
+    renderLiquidityKpis();
+    renderDupont();
+    populateTables();
+    initCharts();
+  </script>
+</body>
+</html>
