@@ -854,23 +854,23 @@
         </button>
         <button class="tab-btn" data-tab="liquidity">
           <span class="tab-num">2</span>
-          <span>Liquidity Ratios</span>
-        </button>
-        <button class="tab-btn" data-tab="activity">
-          <span class="tab-num">3</span>
-          <span>Activity &amp; Working Capital</span>
-        </button>
-        <button class="tab-btn" data-tab="profitability">
-          <span class="tab-num">4</span>
-          <span>Profitability Ratios</span>
-        </button>
-        <button class="tab-btn" data-tab="dupont">
-          <span class="tab-num">5</span>
-          <span>DuPont ROE Analysis</span>
+          <span>Liquidity Ratios (#1–#3)</span>
         </button>
         <button class="tab-btn" data-tab="solvency">
+          <span class="tab-num">3</span>
+          <span>Solvency &amp; Coverage (#4–#8)</span>
+        </button>
+        <button class="tab-btn" data-tab="activity">
+          <span class="tab-num">4</span>
+          <span>Activity &amp; Working Capital (#9–#16)</span>
+        </button>
+        <button class="tab-btn" data-tab="profitability">
+          <span class="tab-num">5</span>
+          <span>Profitability Ratios (#17–#19)</span>
+        </button>
+        <button class="tab-btn" data-tab="dupont">
           <span class="tab-num">6</span>
-          <span>Solvency &amp; Coverage</span>
+          <span>DuPont ROE Analysis</span>
         </button>
       </nav>
 
@@ -1054,7 +1054,56 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 3: ACTIVITY & WORKING CAPITAL ==================== -->
+        <!-- ==================== TAB 3: SOLVENCY & COVERAGE ==================== -->
+        <section id="tab-solvency" class="tab-panel">
+          <div class="section-header">
+            <div>
+              <h2>Solvency, Leverage &amp; Interest Coverage (#4–#8)</h2>
+              <p>Long-term capital structure, debt burden, and ability to service interest payments | FY2024–FY2026</p>
+            </div>
+          </div>
+
+          <!-- 3 Top Cards -->
+          <div class="grid-3" id="solvency-kpis"></div>
+
+          <!-- 2 Charts -->
+          <div class="grid-2">
+            <div class="chart-card card-accent">
+              <div class="chart-title">Capital structure financing mix (% of assets)</div>
+              <div class="chart-box"><canvas id="chartFinancing"></canvas></div>
+            </div>
+            <div class="chart-card card-accent">
+              <div class="chart-title">Interest coverage ratios (times)</div>
+              <div class="chart-box"><canvas id="chartInterest"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Solvency Table -->
+          <div class="table-card">
+            <div class="table-toolbar">
+              <h3>Long-Term Solvency &amp; Coverage Ratios (#4–#8)</h3>
+              <input type="text" class="search-input" placeholder="Filter solvency ratios..." data-table="tableSolvencyOnly" />
+            </div>
+            <div class="table-responsive">
+              <table id="tableSolvencyOnly">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Ratio</th>
+                    <th class="num">FY2024</th>
+                    <th class="num">FY2025</th>
+                    <th class="num">FY2026</th>
+                    <th class="num">FY26 vs FY24</th>
+                    <th>What it shows</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: ACTIVITY & WORKING CAPITAL ==================== -->
         <section id="tab-activity" class="tab-panel">
           <div class="section-header">
             <div>
@@ -1103,7 +1152,7 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 4: PROFITABILITY RATIOS ==================== -->
+        <!-- ==================== TAB 5: PROFITABILITY RATIOS ==================== -->
         <section id="tab-profitability" class="tab-panel">
           <div class="section-header">
             <div>
@@ -1152,7 +1201,7 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 5: DUPONT ROE ANALYSIS ==================== -->
+        <!-- ==================== TAB 6: DUPONT ROE ANALYSIS ==================== -->
         <section id="tab-dupont" class="tab-panel">
           <div class="section-header">
             <div>
@@ -1192,55 +1241,6 @@
                     <th class="num">FY2026</th>
                     <th class="num">FY26 vs FY24</th>
                     <th>Role in ROE</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 6: SOLVENCY & COVERAGE ==================== -->
-        <section id="tab-solvency" class="tab-panel">
-          <div class="section-header">
-            <div>
-              <h2>Solvency, Leverage &amp; Interest Coverage (#4–#8)</h2>
-              <p>Long-term capital structure, debt burden, and ability to service interest payments | FY2024–FY2026</p>
-            </div>
-          </div>
-
-          <!-- 3 Top Cards -->
-          <div class="grid-3" id="solvency-kpis"></div>
-
-          <!-- 2 Charts -->
-          <div class="grid-2">
-            <div class="chart-card card-accent">
-              <div class="chart-title">Capital structure financing mix (% of assets)</div>
-              <div class="chart-box"><canvas id="chartFinancing"></canvas></div>
-            </div>
-            <div class="chart-card card-accent">
-              <div class="chart-title">Interest coverage ratios (times)</div>
-              <div class="chart-box"><canvas id="chartInterest"></canvas></div>
-            </div>
-          </div>
-
-          <!-- Solvency Table -->
-          <div class="table-card">
-            <div class="table-toolbar">
-              <h3>Long-Term Solvency &amp; Coverage Ratios (#4–#8)</h3>
-              <input type="text" class="search-input" placeholder="Filter solvency ratios..." data-table="tableSolvencyOnly" />
-            </div>
-            <div class="table-responsive">
-              <table id="tableSolvencyOnly">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Ratio</th>
-                    <th class="num">FY2024</th>
-                    <th class="num">FY2025</th>
-                    <th class="num">FY2026</th>
-                    <th class="num">FY26 vs FY24</th>
-                    <th>What it shows</th>
                   </tr>
                 </thead>
                 <tbody></tbody>
